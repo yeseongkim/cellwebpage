@@ -32,3 +32,163 @@
 	} 
 
 }
+
+/* ------------------------------------------------------------------
+ * CELL + POSTECH header lockup
+ *
+ * The POSTECH wordmark is ~6.5:1, so it is sized by HEIGHT and finds its
+ * own width; the CELL banner is sized by width. The two are stepped
+ * together so they stay visually matched at every breakpoint.
+ *
+ * The lockup is much wider than the old logo alone, so the primary menu
+ * is tightened to pay for it (see the menu block at the end) - without
+ * that, the 9 menu items wrap to a second row at 1440px.
+ * ------------------------------------------------------------------ */
+
+.logo_class {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	width: auto;
+	max-width: none;
+}
+
+.logo_class .custom-logo-link,
+.logo_class .postech-logo-link {
+	display: inline-flex;
+	align-items: center;
+	line-height: 0;
+}
+
+.logo_class .custom-logo-link .custom-logo {
+	display: block;
+	width: 185px;
+	max-width: 185px;
+	height: auto;
+}
+
+.logo_class .postech-logo-link {
+	opacity: 0.95;
+	transition: opacity 0.2s ease-out;
+}
+
+.logo_class .postech-logo-link:hover,
+.logo_class .postech-logo-link:focus {
+	opacity: 1;
+}
+
+.logo_class .postech-logo-link .postech-logo {
+	display: block;
+	width: auto;
+	max-width: none;
+	height: 36px;
+	background: none;
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+	.logo_class {
+		gap: 15px;
+	}
+
+	.logo_class .custom-logo-link .custom-logo {
+		width: 165px;
+		max-width: 165px;
+	}
+
+	.logo_class .postech-logo-link .postech-logo {
+		height: 32px;
+	}
+}
+
+/* Tight window between the desktop menu and the hamburger breakpoint. */
+@media (min-width: 992px) and (max-width: 1199px) {
+	.logo_class {
+		gap: 12px;
+	}
+
+	.logo_class .custom-logo-link .custom-logo {
+		width: 140px;
+		max-width: 140px;
+	}
+
+	.logo_class .postech-logo-link .postech-logo {
+		height: 27px;
+	}
+}
+
+/* Hamburger takes over here, so the lockup gets its full size back. */
+@media (max-width: 991px) {
+	.logo_class {
+		gap: 15px;
+	}
+
+	.logo_class .custom-logo-link .custom-logo {
+		width: 170px;
+		max-width: 170px;
+	}
+
+	.logo_class .postech-logo-link .postech-logo {
+		height: 34px;
+	}
+}
+
+@media (max-width: 600px) {
+	.logo_class {
+		gap: 11px;
+	}
+
+	.logo_class .custom-logo-link .custom-logo {
+		width: 130px;
+		max-width: 130px;
+	}
+
+	.logo_class .postech-logo-link .postech-logo {
+		height: 26px;
+	}
+}
+
+@media (max-width: 400px) {
+	.logo_class {
+		gap: 9px;
+	}
+
+	.logo_class .custom-logo-link .custom-logo {
+		width: 108px;
+		max-width: 108px;
+	}
+
+	.logo_class .postech-logo-link .postech-logo {
+		height: 21px;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * Primary menu, desktop only: buy back the horizontal space the wider
+ * CELL + POSTECH lockup needs. The theme ships 1.5rem of padding on
+ * each side of all 9 items (432px total) plus 2px letter-spacing;
+ * trimming both keeps the menu on one row down to ~1200px.
+ * The hamburger breakpoint (<992px) is deliberately untouched.
+ * ------------------------------------------------------------------ */
+
+@media (min-width: 992px) {
+	.main-navigation .menu > li,
+	.main-navigation .menu > li.menu-item-has-children {
+		padding: 1.5rem 0.85rem;
+	}
+
+	.main-navigation .menu > li > a {
+		letter-spacing: 1.2px;
+	}
+}
+
+@media (min-width: 992px) and (max-width: 1399px) {
+	.main-navigation .menu > li,
+	.main-navigation .menu > li.menu-item-has-children {
+		padding: 1.5rem 0.6rem;
+	}
+
+	.main-navigation .menu > li > a {
+		font-size: 14px;
+		letter-spacing: 0.8px;
+	}
+}
