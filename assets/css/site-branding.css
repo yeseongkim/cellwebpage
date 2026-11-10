@@ -1,0 +1,207 @@
+/* Shared institutional branding for the main lab site and news pages. */
+#site-navigation {
+  padding: 0 24px;
+}
+
+.logo_class {
+  flex-shrink: 0;
+}
+
+/* The supplied white wordmark is 161 x 14; avoid enlarging the bitmap. */
+.logo_class .postech-logo-link {
+  min-height: 44px;
+  flex-shrink: 0;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.logo_class .postech-logo-link .postech-logo,
+.institution-header .postech-logo {
+  display: block;
+  width: 161px;
+  max-width: 100%;
+  height: auto;
+}
+
+.postech-logo-link:focus-visible,
+.footer-privacy-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.institution-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* A white backing keeps the department's original magenta legible. */
+.department-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.department-logo img {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+}
+
+.institution-footer-row .footer-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #e8edf3;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.institution-footer-row .footer-privacy-link:hover {
+  color: #fff;
+}
+
+@media (min-width: 1280px) {
+  .main-navigation .menu > li,
+  .main-navigation .menu > li.menu-item-has-children {
+    padding-right: 0.6rem;
+    padding-left: 0.6rem;
+  }
+}
+
+/* Give the logos and navigation their own aligned rows on tablets. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  #site-navigation {
+    flex-wrap: wrap;
+  }
+
+  .logo_class {
+    width: 100%;
+    justify-content: center;
+    padding-top: 10px;
+  }
+
+  #site-navigation #slide-nav {
+    flex-basis: 100% !important;
+    justify-content: center !important;
+  }
+
+  .main-navigation .menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .main-navigation .menu > li {
+    padding: 12px 7px;
+  }
+
+  .main-navigation .menu > li > a {
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  #site-navigation {
+    flex-wrap: nowrap;
+    padding: 0 16px;
+  }
+
+  #hamburger-menu {
+    display: block;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: 12px 0;
+  }
+
+  #slide-nav .close-btn {
+    display: block;
+  }
+
+  .logo_class .postech-logo-link {
+    padding-left: 12px;
+  }
+
+  .institution-footer-row {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo_class .postech-logo-link .postech-logo {
+    width: 145px;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo_class {
+    gap: 9px;
+  }
+
+  .logo_class .custom-logo-link .custom-logo {
+    width: 100px;
+    max-width: 100px;
+  }
+
+  .logo_class .postech-logo-link {
+    padding-left: 9px;
+  }
+
+  .logo_class .postech-logo-link .postech-logo {
+    width: 115px;
+  }
+}
+
+/* The error page has no theme navigation or footer of its own. */
+.branding-error-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.branding-error-page main {
+  flex: 1;
+  align-content: center;
+}
+
+.institution-header,
+.institution-error-footer {
+  box-sizing: border-box;
+  width: 100%;
+  background: #00090f;
+  padding: 16px 24px;
+}
+
+.institution-header .postech-logo-link,
+.institution-error-footer .footer-privacy-link {
+  background: none;
+  padding: 0;
+}
+
+.institution-header .postech-logo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.institution-error-footer .institution-footer-row {
+  max-width: 1110px;
+  margin: 0 auto;
+  border: 0;
+}
